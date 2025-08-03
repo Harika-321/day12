@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product Grid</title>
+  <style>
+    /* 🌈 CSS Variables */
+    :root {
+      --bg: #ffffff;
+      --text: #222;
+      --accent: #ff4b5c;
+      --card-bg: #f7f7f7;
+      --badge-color: #27ae60;
+      --star-color: #ffc107;
+    }
+
+    body {
+      margin: 0;
+      padding: 2rem;
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    article.card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    article.card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    article.card::before {
+      content: "NEW";
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--badge-color);
+      color: white;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      border-radius: 4px;
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-content {
+      padding: 1rem;
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      margin: 0 0 0.5rem;
+    }
+
+    .price {
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+
+    .rating {
+      color: var(--star-color);
+      font-size: 0.9rem;
+    }
+
+    /* Responsive text centering for small screens */
+    @media (max-width: 500px) {
+      .card-content {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Featured Products</h1>
+
+  <section class="product-grid">
+    <article class="card">
+      <img src="https://via.placeholder.com/300x200?text=Product+1" alt="Product 1">
+      <div class="card-content">
+        <h2>Stylish Shoes</h2>
+        <div class="price">$59.99</div>
+        <div class="rating">⭐⭐⭐⭐☆</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="https://via.placeholder.com/300x200?text=Product+2" alt="Product 2">
+      <div class="card-content">
+        <h2>Leather Wallet</h2>
+        <div class="price">$39.99</div>
+        <div class="rating">⭐⭐⭐☆☆</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="https://via.placeholder.com/300x200?text=Product+3" alt="Product 3">
+      <div class="card-content">
+        <h2>Smart Watch</h2>
+        <div class="price">$129.99</div>
+        <div class="rating">⭐⭐⭐⭐⭐</div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="https://via.placeholder.com/300x200?text=Product+4" alt="Product 4">
+      <div class="card-content">
+        <h2>Headphones</h2>
+        <div class="price">$89.99</div>
+        <div class="rating">⭐⭐⭐⭐☆</div>
+      </div>
+    </article>
+  </section>
+
+</body>
+</html>
